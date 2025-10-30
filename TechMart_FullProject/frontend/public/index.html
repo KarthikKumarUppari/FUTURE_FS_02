@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techmart Gadgets</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="#">
+                  <img src="images/logo.png" alt="Techmart Gadgets">
+                Techmart Gadgets
+                </a>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search Products & Brands" class="search-input">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="header-icons">
+ 
+                <a href="#" class="icon-link" id="viewCartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Cart</span>
+                    <span id="cartCount" class="cart-count">0</span>
+                </a>
+
+                <a href="#" class="icon-link" id="loginBtn">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+
+    <div class="top-promo-marquee-wrapper">
+        <div class="top-promo-marquee-track">
+            <div class="top-promo-marquee-item"><i class="fas fa-star"></i> Exciting Offers on All Electronics!</div>
+            <div class="top-promo-marquee-item"><i class="fas fa-shipping-fast"></i> Fast Delivery & Easy Returns</div>
+            <div class="top-promo-marquee-item"><i class="fas fa-gift"></i> Special Festive Deals Now Live!</div>
+            <div class="top-promo-marquee-item"><i class="fas fa-credit-card"></i> Instant Bank Discounts Available</div>
+            <div class="top-promo-marquee-item"><i class="fas fa-star"></i> Exciting Offers on All Electronics!</div>
+            <div class="top-promo-marquee-item"><i class="fas fa-shipping-fast"></i> Fast Delivery & Easy Returns</div>
+            <div class="top-promo-marquee-item"><i class="fas fa-gift"></i> Special Festive Deals Now Live!</div>
+            <div class="top-promo-marquee-item"><i class="fas fa-credit-card"></i> Instant Bank Discounts Available</div>
+        </div>
+    </div>
+
+    <main class="main-carousel-wrapper">
+        <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner">
+                
+                <div class="carousel-item active">
+                    <img src="images/slide2.png" class="d-block w-100" alt="Festival Banner 1">
+                    <div class="carousel-caption d-none d-md-block">
+                        <div class="custom-caption-text">
+                            <h3>Festival of Gadgets</h3>
+                            <p>Get up to <span class="highlight">₹20,000</span> Instant Discount*</p>
+                            <p>On Leading Bank Cards</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="images/slide3.png" class="d-block w-100" alt="iPhone Deal Banner">
+                    <div class="carousel-caption d-none d-md-block">
+                        <div class="custom-caption-text">
+                            <h3>Massive Savings on iPhone 15!</h3>
+                            <p>Get up to <span class="highlight">₹10,000</span> Exchange Bonus*</p>
+                            <p>Limited Time Offer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="images/slide1.png" class="d-block w-100" alt="Laptop Deal Banner">
+                    <div class="carousel-caption d-none d-md-block">
+                        <div class="custom-caption-text">
+                            <h3>Laptop Clearance Sale!</h3>
+                            <p>Shop top brands with <span class="highlight">Flat 15% OFF</span></p>
+                            <p>No Cost EMI Available</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </main>
+
+    <section class="best-deals-banner">
+        <i class="fas fa-lightbulb lamp left" style="font-size: 80px;"></i>
+        <i class="fas fa-lightbulb lamp right" style="font-size: 80px;"></i>
+        <div class="container">
+            <h3>BEST DEALS ON YOUR FAVOURITE ELECTRONICS</h3>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="category-tabs">
+            <div class="category-tab active" data-category="all">All</div>
+            <div class="category-tab" data-category="smartphones">Smartphones</div>
+            <div class="category-tab" data-category="laptops">Laptops</div>
+            <div class="category-tab" data-category="accessories">Accessories</div>
+            <div class="category-tab" data-category="wearables">Wearables</div>
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+    </div>
+
+
+    <div class="cart-section">
+        <span>Total: ₹<span id="cartTotal">0</span></span>
+        <button id="checkoutBtn">Checkout</button>
+    </div>
+
+    <div id="productModal" class="modal"><div class="modal-content" id="productModalContent"></div></div>
+    <div id="orderHistoryModal" class="modal"><div class="modal-content history-modal" id="orderHistoryContent"></div></div>
+    <div id="cartModal" class="modal"><div class="modal-content cart-modal" id="cartModalContent"><h3>Your Cart</h3></div></div>
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login</h2>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" name="loginEmail" placeholder="Email" required />
+                <input type="password" id="loginPassword" name="loginPassword" placeholder="Password" required />
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Signup</h2>
+            <form id="signupForm">
+                <input type="text" id="signupName" placeholder="Full Name" required />
+                <input type="email" id="signupEmail" placeholder="Email" required />
+                <input type="text" name="signupAddress" placeholder="Address" required />
+                <input type="password" id="signupPassword" placeholder="Password" required />
+                <button type="submit">Signup</button>
+            </form>
+        </div>
+    </div>
+  <!-- About Us -->
+<div class="about">
+    <h2>About Us</h2>
+    <p>
+      Welcome to <b>SmartTech Gadgets Store</b> — your one-stop destination for the latest and most innovative electronic devices.
+      We specialize in providing high-quality <b>laptops, smartwatches, headphones, speakers, and accessories</b> at affordable prices.
+    </p>
+    <p>
+      Our mission is to make cutting-edge technology accessible to everyone. Whether you’re a tech enthusiast, a student, or a working professional, 
+      we have the right gadget to fit your lifestyle. We guarantee <b>authentic products, competitive prices, and excellent customer support</b>.
+    </p>
+    <p>
+      Visit SmartTech today and experience the future of technology at your fingertips!
+    </p>
+ 
+  <!-- Contact Us -->
+    <h2>Contact Us</h2>
+    <p><b>🏬 Address:</b> 2nd Floor, City Center Mall, Tech Avenue, Hyderabad, India</p>
+    <p><b>📞 Phone:</b> +91 98765 43210</p>
+    <p><b>✉️ Email:</b> support@smarttechgadgets.com</p>
+    <p><b>🕒 Store Hours:</b> 10:00 AM – 9:00 PM (Mon–Sun)</p>
+
+    <div class="social-links">
+      <a href="https://wa.me/919876543210" target="_blank"> <i class="fab fa-whatsapp"></i> WhatsApp</a> |
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i> Instagram</a> |
+      <a href="https://maps.google.com" target="_blank"><i class="fas fa-map-marker-alt"></i> Find Us</a>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <footer>
+    © 2025 SmartTech Gadgets Store | All Rights Reserved.  
+    <br>Designed with ❤️ for Tech Lovers
+  </footer>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Modal Event Listeners
+        document.getElementById("loginBtn").addEventListener("click", () => {
+            document.getElementById("loginModal").style.display = "block";
+        });
+        document.getElementById("signupBtn").addEventListener("click", () => {
+            document.getElementById("signupModal").style.display = "block";
+        });
+        document.getElementById("orderHistoryBtn").addEventListener("click", () => {
+            document.getElementById("orderHistoryModal").style.display = "block";
+        });
+    </script>
+</body>
+</html>

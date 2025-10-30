@@ -1,0 +1,746 @@
+/* =======================================
+   Techmart Gadgets Professional Theme CSS
+   Based on Reliance Digital Screenshot
+======================================= */
+
+/* --- 1. Global & Variables --- */
+:root {
+    --primary-red: #d1001c;
+    --dark-red: #a70016;
+    --light-gray: #f8f8f8;
+    --mid-gray: #e6e6e6;
+    --dark-text: #1a1a1a;
+    --light-text: #ffffff;
+    --border-color: #e0e0e0;
+    --font-family: 'Roboto', Arial, sans-serif;
+    --gap-base: 1.5rem;
+    --marquee-speed: 25s; /* Speed for the bank logo marquee */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.5;
+    color: var(--dark-text);
+    background-color: #f7f7f9;
+    min-width: 320px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.15s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1rem;
+    
+}
+
+/* --- 2. Top Bar --- */
+.top-bar {
+    background-color: var(--primary-red);
+    color: var(--light-text);
+    font-size: 0.8rem;
+    padding: 0.5rem 0;
+}
+.top-bar .container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1.5rem;
+}
+.top-bar a {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* --- 3. Main Header --- */
+.main-header {
+    background-color:red;
+    padding: 1rem 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+.main-header .container {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-base);
+   
+}
+
+.logo a {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: whitesmoke;
+    display: flex;
+    text-decoration-line: none;
+    align-items: center;
+    gap: 0.5rem;
+}
+.logo a img {
+    height: 40px;
+    width: auto;
+}
+.search-bar {
+    flex-grow: 1;
+    position: relative;
+    max-width: 600px;
+}
+.search-input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 3rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.3rem;
+    font-size: 1rem;
+    outline: none;
+    background-color: var(--light-gray);
+}
+.search-bar .fa-search {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+}
+
+/* Header Icons (Right Utility) */
+.header-icons {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    flex-shrink: 0;
+    font-weight: 500;
+}
+.header-icons .icon-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--dark-text);
+    cursor: pointer;
+    position: relative;
+    padding: 0.3rem;
+}
+.header-icons .icon-link .fa-solid {
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+    color: var(--primary-red);
+}
+.cart-count {
+    background-color: var(--primary-red);
+    color: var(--light-text);
+    border-radius: 50%;
+    font-size: 0.7rem;
+    width: 1rem;
+    height: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -0.2rem;
+    right: -0.2rem;
+}
+
+/* --- 4. Main Navigation --- */
+.main-nav {
+    background-color: var(--light-gray);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+.main-nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+.main-nav a {
+    color: var(--dark-text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.main-nav a.active,
+.main-nav a:hover {
+    color: var(--primary-red);
+    font-weight: 600;
+}
+
+/* --- 5. Top Promo Marquee --- */
+.top-promo-marquee-wrapper {
+    background-color: var(--light-text);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border-color);
+    overflow: hidden;
+    font-size: 0.8rem;
+    color: #666;
+}
+.top-promo-marquee-track {
+    display: flex;
+    white-space: nowrap;
+    animation: scroll-promo 20s linear infinite;
+}
+.top-promo-marquee-wrapper:hover .top-promo-marquee-track {
+    animation-play-state: paused;
+}
+.top-promo-marquee-item {
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    flex-shrink: 0;
+}
+.top-promo-marquee-item i {
+    margin-right: 0.5rem;
+    color: var(--primary-red);
+}
+.top-promo-marquee-item:not(:last-child)::after {
+    content: '•';
+    margin-left: 1rem;
+    color: #bbb;
+}
+@keyframes scroll-promo {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* --- 6. MAIN HERO BANNER (CAROUSEL CUSTOM STYLING) --- */
+.main-carousel-wrapper {
+    background-color: #fce8e8; /* Light pinkish background */
+    padding: 0;
+    border-bottom: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+#mainCarousel {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Custom Captions Styling */
+.carousel-caption {
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    text-align: left;
+    padding: 3rem;
+    width: 50%;
+    max-width: 600px;
+    color: var(--dark-text);
+}
+
+/* Caption Text Styling (making it look like the original banner text) */
+.custom-caption-text h3 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--primary-red);
+    margin-bottom: 1rem;
+}
+
+.custom-caption-text p {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.custom-caption-text .highlight {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--primary-red);
+}
+
+.carousel-item img {
+    height: 400px; /* Standard height for the banner */
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Ensure controls are visible */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: var(--primary-red);
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    padding: 10px;
+    opacity: 0.8;
+}
+
+/* Indicator dots */
+.carousel-indicators button {
+    background-color: var(--primary-red);
+    opacity: 0.7;
+}
+
+.carousel-indicators button.active {
+    opacity: 1;
+}
+
+
+/* --- 7. Bank Offers Marquee --- */
+.bank-offers-marquee {
+    background-color: #000;
+    padding: 1rem 0;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+.bank-offers-marquee .marquee-track {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    animation: scroll-bank-logos var(--marquee-speed) linear infinite;
+}
+.bank-offers-marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+.bank-offers-marquee .marquee-item {
+    flex-shrink: 0;
+    width: 180px;
+    height: 40px;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.bank-offers-marquee .marquee-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(200%);
+}
+@keyframes scroll-bank-logos {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+/* --- 8. Best Deals Banner --- */
+.best-deals-banner {
+    background-color: var(--primary-red);
+    color: var(--light-text);
+    padding: 2rem 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+.best-deals-banner h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 1;
+}
+/* Lamp decorations */
+.lamp {
+    position: absolute;
+    width: 80px;
+    height: auto;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 0;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+    color: white; /* Make the bulb white/gold */
+    text-shadow: 0 0 10px yellow, 0 0 20px orange; /* Give it a glow */
+}
+.lamp.left { left: 5%; }
+.lamp.right { right: 5%; transform: translateY(-50%) scaleX(-1); }
+
+/* --- 9. Product Grid & Modals --- */
+.category-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.category-tab {
+  padding: 10px 20px;
+  margin: 5px;
+  background-color: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+  color: #666;
+  font-weight: 500;
+}
+
+.category-tab.active {
+  background-color: var(--primary-red);
+  color: var(--light-text);
+  font-weight: 700;
+}
+.category-tab:hover:not(.active) {
+    background-color: var(--mid-gray);
+    color: var(--dark-text);
+}
+
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 0 20px 40px 20px;
+}
+
+.product-card {
+  background: var(--light-text);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.product-card h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+  color: var(--dark-text);
+}
+
+.product-card p {
+  font-size: 16px;
+  color: var(--primary-red);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.product-card button {
+  margin-top: 5px;
+  padding: 8px 15px;
+  border-radius: 4px;
+  border: 1px solid var(--primary-red);
+  background-color: var(--light-text);
+  color: var(--primary-red);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.product-card button:last-of-type {
+    background-color: var(--primary-red);
+    color: var(--light-text);
+    margin-left: 8px;
+}
+
+.product-card button:hover {
+  opacity: 0.9;
+}
+
+
+/* --- 10. Cart Section & Modals --- */
+.cart-section {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 12px 22px;
+  background: var(--mid-gray);
+  box-shadow: 0 -4px 14px rgba(0,0,0,0.05);
+  bottom: 0;
+  width: 100%;
+  z-index: 100;
+}
+
+.cart-section span {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-right: 15px;
+}
+
+#checkoutBtn {
+    background-color: #44e40a; /* Green for checkout */
+    color: var(--dark-text);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+#checkoutBtn:hover {
+    background-color: #38c707;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-content {
+  background-color: var(--light-text);
+  color: var(--dark-text);
+  margin: 6% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 620px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.modal-content button {
+    background-color: var(--primary-red);
+    color: var(--light-text);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .main-header .container {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+    .logo, .header-icons {
+        flex-basis: 100%;
+        justify-content: center;
+    }
+    .logo { margin-bottom: 0.5rem; }
+    .search-bar { flex-basis: 100%; order: 1; }
+    .header-icons { order: 0; justify-content: space-around; }
+
+    .carousel-item img { height: 300px; }
+    .carousel-caption { padding: 2rem; }
+    .custom-caption-text h3 { font-size: 2rem; }
+    .custom-caption-text .highlight { font-size: 1.5rem; }
+    .custom-caption-text .custom-caption-text p { font-size: 1rem; }
+    
+    .best-deals-banner h3 { font-size: 1.8rem; }
+}
+
+@media (max-width: 576px) {
+    .top-bar .container { justify-content: space-around; gap: 0.5rem; }
+    .header-icons .icon-link span { display: none; }
+    .header-icons { gap: 0.8rem; }
+    .search-input { width: 95%; }
+
+    .carousel-item img { height: 200px; }
+    .carousel-caption {
+        top: 50%;
+        transform: translateY(-50%);
+        width: 90%;
+        text-align: center;
+        background-color: rgba(255, 255, 255, 0.85);
+        padding: 1rem;
+        border-radius: 8px;
+    }
+    .custom-caption-text h3 { font-size: 1.5rem; }
+    .custom-caption-text .highlight { font-size: 1.4rem; }
+    
+    .best-deals-banner h3 { font-size: 1.4rem; }
+    .lamp { display: none; }
+    .product-grid { padding: 0 10px 80px 10px; }
+}
+/* ====== GLOBAL STYLES ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f4f7fc;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* ====== HEADER ====== */
+header {
+  background: linear-gradient(90deg, #0078ff, #00c6ff);
+  color: white;
+  text-align: center;
+  padding: 25px 0;
+  font-size: 32px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ====== MARQUEE SECTION ====== */
+marquee {
+  background-color: #ffffff;
+  padding: 15px 0;
+  box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.1);
+  border-top: 2px solid #00aaff;
+  border-bottom: 2px solid #00aaff;
+}
+
+marquee img {
+  width: 220px;
+  height: 150px;
+  border-radius: 12px;
+  margin: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+marquee img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ====== SECTIONS ====== */
+section {
+  padding: 40px 20px;
+}
+
+h2 {
+  text-align: center;
+  color: #0078ff;
+  margin-bottom: 25px;
+  font-size: 28px;
+  font-weight: 600;
+  position: relative;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  background: #00c6ff;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* ====== ABOUT SECTION ====== */
+.about {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.about p {
+  font-size: 16px;
+  margin-bottom: 15px;
+  text-align: justify;
+}
+
+/* ====== CONTACT SECTION ====== */
+.contact {
+  max-width: 900px;
+  margin: 40px auto;
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.contact p {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.social-links {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.social-links a {
+  color: #0078ff;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 0 12px;
+  transition: color 0.3s;
+}
+
+.social-links a:hover {
+  color: #00c6ff;
+  text-decoration: underline;
+}
+
+/* ====== FOOTER ====== */
+footer {
+  background-color:whitesmoke;
+  color: #222;
+  text-align: center;
+  padding: 18px 0;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  margin-top: 40px;
+  line-height: 1.5;
+}
+
+footer span {
+  color: #00c6ff;
+  font-weight: bold;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  marquee img {
+    width: 150px;
+    height: 110px;
+  }
+
+  header {
+    font-size: 24px;
+  }
+
+  .about, .contact {
+    padding: 20px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
+}
